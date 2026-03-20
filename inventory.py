@@ -34,21 +34,21 @@ class Inventory:
     def __init__(self):
         self.items = {}
 
-    
     def find_item(self,name):
 
         if name not in self.items:
             return False
         else:
-            True
+            return True
 
     def add_items(self, item):
         items = item.name
         # prevent the duplicate addition
-        if not self.find_item(items):
+        available = self.find_item(items)
+        if not available:
             self.items[items] = item
         else:
-            print("The item is already added")
+            self.items[items].quantity += item.quantity 
 
     def remove_item(self, name):
         if name in self.items:
@@ -63,7 +63,8 @@ class Inventory:
     
     def list_items(self):
         for item in self.items:
-            print(item.name, item.quantity, item.price)
+            items = self.items[item.name]
+            print(items.name, items.quantity, items.price)
 
     def low_stock_items(self):
         # low items list
@@ -71,3 +72,15 @@ class Inventory:
         for item in self.items:
             if item.quantity < 5:
                 item_list.append(item.name)
+        return item_list
+    
+
+item1 = Item("Pen", 10, 5)
+item2 = Item("Pen", 10, 3)
+
+inventory = Inventory()
+inventory.add_items(item1)
+inventory.add_items(item2)
+
+print(inventory.get_total_value())
+# print(inventory.list_items())

@@ -1,0 +1,3 @@
+What is this thing? -> class
+What it can do? -> methods
+
